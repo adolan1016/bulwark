@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bulwark: The Choir War</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1619">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bulwark">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hub.css">
+<link rel="stylesheet" href="css/saga.css">
+</head>
+<body>
+<section id="scr-menu" class="screen on">
+  <div id="menuStill" aria-hidden="true"></div>
+  <div class="menuWrap">
+    <div class="menuCol">
+      <div class="menuHead"><h1 class="logo">BULWARK</h1><p class="sub">The Choir War</p>
+        <p class="lore">The sky began to sing fourteen months ago. Command the last coalition squad, learn what the Choir is made of, and silence its Spire before the Chorus is complete.</p></div>
+      <nav id="menuNav" class="menuNav" aria-label="Main menu"></nav>
+      <div id="menuFoot" class="menuFoot"></div>
+    </div>
+    <section id="menuPanel" class="menuPanel hidden" aria-label="Menu panel"></section>
+  </div>
+</section>
+
+<section id="scr-hq" class="screen">
+  <header class="hqbar">
+    <div class="brand">BULWARK <span>Ironroot Command</span></div>
+    <div id="hqRes" class="res"></div>
+    <div id="hqDate" class="date"></div>
+    <div class="chorus" data-tip="The Chorus: when it reaches 100% the war is lost. Sabotage relays and jam the signal to push it back."><span>Chorus</span><div class="meter"><i id="hqChorus"></i></div><b id="hqChorusN"></b></div>
+    <button id="hqMenu">Menu</button>
+  </header>
+  <nav class="tabs" id="hqTabs">
+    <button data-tab="ops" class="on">Operations</button>
+    <button data-tab="research">Research</button>
+    <button data-tab="eng">Engineering</button>
+    <button data-tab="barracks">Barracks</button>
+    <button data-tab="fac">Facilities</button>
+    <button data-tab="archive">Archive</button>
+  </nav>
+  <main id="hqMain"></main>
+</section>
+
+<section id="scr-squad" class="screen"><div id="squadBox"></div></section>
+
+<section id="scr-tac" class="screen">
+  <div id="pxWrap" class="hidden"></div>
+  <div id="gl3Wrap" class="hidden"></div>
+  <canvas id="cv"></canvas>
+  <div id="tTop">
+    <div class="tmL"><div id="tmName" class="hd"></div><div id="tmObj"></div></div>
+    <div class="tmM"><div id="tmTurn" class="hd"></div><div id="tmTimer"></div></div>
+    <div class="tmR" data-tip="Choir resonance builds every turn after first contact. When it peaks, reinforcements drop."><div class="resLbl">Resonance <b id="tmResN"></b></div><div class="meter"><i id="tmRes"></i></div></div>
+    <button id="tMenuBtn">Menu</button>
+  </div>
+  <div id="tSquad"></div>
+  <div id="tRelics"></div>
+  <div id="tHeads"></div>
+  <div id="tHover" class="hidden"></div>
+  <div id="tBottom"><div id="tResolve"></div><div id="tUnit" class="hidden"></div><div id="tActs" class="hidden"></div></div>
+  <div id="tTarget" class="hidden"></div>
+  <div id="tLog"></div>
+  <div id="tZoom"><button id="zRotL" class="z3" aria-label="Rotate the camera left">⟲</button><button id="zRotR" class="z3" aria-label="Rotate the camera right">⟳</button><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zMap" aria-label="Toggle minimap">Map</button><button id="zNext" class="zt" aria-label="Next soldier">Next</button><button id="zFind" class="zt" aria-label="Centre on the selected soldier">Find</button></div>
+  <canvas id="tMini" aria-label="Minimap: tap to move the camera"></canvas>
+  <button id="tEnd" class="pri">End turn <kbd>E</kbd></button>
+  <button id="tUndo" type="button" class="hidden">Undo move <kbd>U</kbd></button>
+  <button id="tOwAll" type="button" class="hidden" data-tip="Everyone with actions left goes on overwatch (reloading first if needed), then your turn ends.">Overwatch all <kbd>O</kbd></button>
+  <button id="tFF" type="button">Fast-forward <kbd>Space</kbd></button>
+  <div id="tBanner"><div class="bT"></div><div class="bS"></div></div>
+  <div id="tHint"></div>
+  <div id="tStreak" aria-live="polite"></div>
+  <div id="tGoals" aria-hidden="true"></div>
+  <div id="tPing" class="off" aria-hidden="true"></div>
+  <div id="tBark" aria-hidden="true"></div>
+  <div id="tCoach" class="hidden" role="status" aria-live="polite"></div>
+  <div id="tBoss" class="hidden" aria-live="polite"></div>
+</section>
+
+<section id="scr-edit" class="screen">
+  <div class="edTop"><button id="edBack" type="button">Back</button><input id="edName" maxlength="40" aria-label="Scenario name"><button id="edRand" type="button">Random start</button><button id="edClear" type="button">Clear</button><button id="edShare" type="button">Share</button><button id="edPlay" class="pri" type="button">Play</button></div>
+  <div class="edBody"><div class="edPal" id="edPal"></div><div class="edWrap" id="edWrap"><canvas id="edCv" aria-label="Map: tap or drag to draw with the chosen tool"></canvas><div class="edZoom"><button id="edZin" type="button" aria-label="Zoom in">+</button><button id="edZout" type="button" aria-label="Zoom out">−</button></div></div>
+    <div class="edSide"><div id="edProps"></div><h3>Checks</h3><ul id="edNotes" class="edNotes"></ul><p class="mut">The orange corner is where your squad starts. Red circles are Choir groups, the star is the objective and the green square is the evac zone.</p></div></div>
+  <div class="edMsg" id="edMsg" role="status"></div>
+</section>
+
+<section id="scr-debrief" class="screen"><div id="debTags"></div><div id="debriefBox"></div></section>
+
+<section id="scr-run" class="screen"><div id="runBox"></div></section>
+
+<div id="modal" class="hidden"><div class="mBox" id="mBox"></div></div>
+<div id="tip" class="hidden"></div>
+<div id="tipCard" class="hidden" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/web.js"></script>
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/synth.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/map.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/gl3.js"></script>
+<script src="js/look3d.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/meta.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/tacui.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/pad.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/remote.js"></script>
+<script src="js/report.js"></script>
+<script src="js/campaign.js"></script>
+<script src="js/hq.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/wardrobe.js"></script>
+<script src="js/play.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/cmd.js"></script>
+<script src="js/run.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/ops.js"></script>
+<script src="js/saga.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/skin.js"></script><script src="art/ghost.js"></script><script src="js/kit.js"></script><script src="js/proto.js"></script>
+<script src="js/choir.js"></script>
+<script src="js/places.js"></script>
+<script src="js/foes.js"></script>
+<script src="js/booth.js"></script>
+<script src="js/arcs.js"></script>
+<script src="js/duet.js"></script>
+<script src="js/share.js"></script><script src="js/review.js"></script>
+</body>
+</html>
