@@ -1,5 +1,5 @@
 // Bulwark offline cache: everything the game needs is stored on first visit.
-const CACHE = 'bulwark-web-9ead37dc', ART = 'bulwark-art-29c4b9fe';
+const CACHE = 'bulwark-web-91a05c4e', ART = 'bulwark-art-29c4b9fe';
 const FILES = [
   './', './css/style.css', './img/title.webp', './art/ghost.js', './css/hub.css', './css/saga.css', './manifest.json',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png',

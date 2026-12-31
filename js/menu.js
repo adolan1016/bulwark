@@ -1,6 +1,6 @@
 'use strict';
 // ---------- Title menu, setup screens, save slots, settings, guides, tips ----------
-const VERSION = '8.8.2';
+const VERSION = '8.8.3';
 const TITLES = { new: 'New campaign', load: 'Load game', skirmish: 'Quick skirmish', guide: 'Field guide', help: 'How to play', settings: 'Settings', install: 'Play offline', about: 'Records and medals', daily: 'Daily challenge', editor: 'Map editor' };
 const NAV = [
   { v: 'continue', t: 'Continue' },
@@ -53,6 +53,7 @@ async function runDeviceCheck(out) {
 }
 // what changed in each version, newest first
 const WHATS_NEW = [
+  { v: '8.8.3', items: ['Fixed flat grey patches on characters and white glows on soldiers on iPhones and iPads.'] },
   { v: '8.8.2', items: ['Fixed battles that stayed on Round 0 with nobody able to move, and saved battles that would not resume. A sound error on many phones and some computers caused both.', 'The title screen opens much faster: it now downloads only what it shows. Full character detail arrives once you start playing.', 'Phones: End turn, Overwatch all and Undo have their own row, five actions fit on screen instead of two, and tips no longer cover the squad or the controls.', 'Touch screens: every tile a soldier can reach is marked, and tapping one shows the route with a Move here button.', 'Battles open closer to your squad, with the ground ahead in view. Prefer the old view? Choose Wide under Settings, Display.'] },
   { v: '8.7', items: ['The Torch prototype bends properly: her knees and elbows keep their shape, and her knee pads stay on her knees when she kneels and runs.', 'New in the Torch prototype view: swap her hair, hat, armor, coat, boots, backpack and weapon to see how parts fit together. Battles always use her standard outfit.'] },
   { v: '8.6', items: ['The Torch prototype is lighter: a quarter fewer polygons and a smaller download, with the same hair, face and outfit.', 'Cleaner detail on her: rounder coat shoulders, crisp reflective bands, and no pale line along the jaw.', 'She is still optional. Turn her on from Torch prototype on the title screen, or in Settings.'] },
